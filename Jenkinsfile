@@ -2,8 +2,7 @@ pipeline {
   agent any
 
   environment {
-    POSTGRES_USR = credentials('POSTGRES_USR')
-    POSTGRES_PSW = credentials('POSTGRES_PSW')
+    POSTGRES = credentials('POSTGRES')
     POSTGRES_DB = credentials('POSTGRES_DB')
     DOCKER_BUILDKIT = '1'
   }
