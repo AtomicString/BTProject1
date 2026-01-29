@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS posts (
+    username TEXT UNIQUE NOT NULL,
+    content TEXT NOT NULL
+);

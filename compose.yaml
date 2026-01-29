@@ -1,0 +1,27 @@
+services:
+  server:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_PSW: ${POSTGRES_PSW}
+      POSTGRES_USR: ${POSTGRES_USR}
+      POSTGRES_DB: ${POSTGRES_DB}
+    depends_on:
+      - db
+    entrypoint:
+      - "bash"
+      - "/home/wait-for-it"
+      - "db:5432"
+      - "--"
+      - "java"
+      - "-jar"
+      - "/home/btproject.jar"
+  db:
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PSW}
+      POSTGRES_USER: ${POSTGRES_USR}
+      POSTGRES_DB: ${POSTGRES_DB}
+    shm_size: 128mb
